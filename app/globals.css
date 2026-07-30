@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #3a2118;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .container-kic {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-cocoa-700 to-cocoa-500 text-cream shadow-soft hover:shadow-glow hover:-translate-y-0.5;
+  }
+
+  .btn-gold {
+    @apply btn bg-gradient-to-r from-gold-500 to-gold-400 text-cocoa-950 shadow-soft hover:-translate-y-0.5 hover:shadow-glow;
+  }
+
+  .btn-outline {
+    @apply btn border border-cocoa-300 bg-white/60 text-cocoa-800 backdrop-blur hover:border-cocoa-500 hover:bg-white;
+  }
+
+  .btn-dark {
+    @apply btn bg-cocoa-900 text-cream hover:bg-cocoa-800;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.25em] text-gold-600;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-card;
+  }
+}
+
+.text-shadow-lg {
+  text-shadow: 0 20px 40px rgba(35, 16, 9, 0.35);
+}
+
+.bg-grain {
+  background-image: radial-gradient(rgba(58, 33, 24, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #6d3f28, #d18f36, #a86a3d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f2e8de;
+}
+::-webkit-scrollbar-thumb {
+  background: #a86a3d;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6d3f28;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
